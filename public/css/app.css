@@ -51,6 +51,7 @@ body {
 }
 
 .btn {
+    display: inline-block;
     background: #2563eb;
     color: #ffffff;
     border: 0;
