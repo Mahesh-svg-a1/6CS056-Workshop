@@ -1,41 +1,68 @@
 <x-layouts.app title="Students">
-    <h1>Students</h1>
+    <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+            <h1 class="text-2xl font-bold text-gray-900">Students</h1>
+            <p class="mt-1 text-sm text-gray-600">Browse and manage student records.</p>
+        </div>
 
-    <a href="{{ route('students.create') }}" class="btn">Create Student</a>
-
-    <div class="form-group">
-        <label for="student-search">Search Students</label>
-        <input
-            type="search"
-            id="student-search"
-            placeholder="Search students..."
+        <a
+            href="{{ route('students.create') }}"
+            class="inline-flex cursor-pointer items-center justify-center rounded-md bg-blue-600 px-4 py-2 text-white hover:bg-blue-700"
         >
+            Create Student
+        </a>
     </div>
 
-    <table>
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Name</th>
-                <th>Email</th>
-                <th>Phone</th>
-                <th>Actions</th>
-            </tr>
-        </thead>
-        <tbody id="student-table-body"></tbody>
-    </table>
+    <section class="overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm">
+        <div class="border-b border-gray-200 p-4">
+            <label for="student-search" class="mb-1 block text-sm font-medium text-gray-700">
+                Search Students
+            </label>
+            <input
+                type="search"
+                id="student-search"
+                placeholder="Search students..."
+                class="w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-gray-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200 sm:max-w-md"
+            >
+        </div>
 
-    <div id="student-pagination">
-        <button type="button" id="student-previous" class="btn" disabled>
-            Previous
-        </button>
+        <div class="overflow-x-auto">
+            <table class="w-full min-w-[600px] text-left text-sm text-gray-700">
+                <thead class="bg-gray-50 text-gray-700">
+                    <tr>
+                        <th class="px-4 py-3 font-semibold">ID</th>
+                        <th class="px-4 py-3 font-semibold">Name</th>
+                        <th class="px-4 py-3 font-semibold">Email</th>
+                        <th class="px-4 py-3 font-semibold">Phone</th>
+                        <th class="whitespace-nowrap px-4 py-3 font-semibold">Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="student-table-body"></tbody>
+            </table>
+        </div>
 
-        <span id="student-page">Page 1</span>
+        <div id="student-pagination" class="flex items-center justify-between gap-3 border-t border-gray-200 p-4">
+            <button
+                type="button"
+                id="student-previous"
+                class="cursor-pointer rounded-md border border-gray-300 bg-white px-4 py-2 text-gray-700 hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-50"
+                disabled
+            >
+                Previous
+            </button>
 
-        <button type="button" id="student-next" class="btn" disabled>
-            Next
-        </button>
-    </div>
+            <span id="student-page" class="text-sm text-gray-600">Page 1</span>
+
+            <button
+                type="button"
+                id="student-next"
+                class="cursor-pointer rounded-md border border-gray-300 bg-white px-4 py-2 text-gray-700 hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-50"
+                disabled
+            >
+                Next
+            </button>
+        </div>
+    </section>
 
     <script>
         const studentTableBody = document.querySelector('#student-table-body');
@@ -57,7 +84,9 @@
             if (students.length === 0) {
                 return `
                     <tr>
-                        <td colspan="5">No students found.</td>
+                        <td colspan="5" class="px-4 py-6 text-center text-gray-500">
+                            No students found.
+                        </td>
                     </tr>
                 `;
             }
@@ -69,14 +98,14 @@
                 const editUrl = studentEditUrl.replace('__STUDENT_ID__', student.id);
 
                 studentTableRows += `
-                    <tr>
-                        <td>${student.id}</td>
-                        <td>${student.name}</td>
-                        <td>${student.email}</td>
-                        <td>${student.phone}</td>
-                        <td>
-                            <a href="${showUrl}">View</a>
-                            <a href="${editUrl}">Edit</a>
+                    <tr class="border-b border-gray-100 hover:bg-gray-50">
+                        <td class="px-4 py-3">${student.id}</td>
+                        <td class="px-4 py-3">${student.name}</td>
+                        <td class="px-4 py-3">${student.email}</td>
+                        <td class="px-4 py-3">${student.phone}</td>
+                        <td class="whitespace-nowrap px-4 py-3">
+                            <a class="text-blue-700 hover:text-blue-900" href="${showUrl}">View</a>
+                            <a class="ml-2 text-blue-700 hover:text-blue-900" href="${editUrl}">Edit</a>
                         </td>
                     </tr>
                 `;
@@ -128,7 +157,9 @@
 
                 studentTableBody.innerHTML = `
                     <tr>
-                        <td colspan="5">Unable to load students.</td>
+                        <td colspan="5" class="px-4 py-6 text-center text-gray-500">
+                            Unable to load students.
+                        </td>
                     </tr>
                 `;
             }
